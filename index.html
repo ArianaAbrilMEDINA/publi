@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lic. en Publicidad — Plan 2023 (Universidad de Morón)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="publicidad.css">
+</head>
+<body>
+
+<div class="container-fluid px-3 px-xl-5 py-4">
+
+  <!-- HEADER EDITORIAL / CREATIVO -->
+  <header class="pub-header mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <span class="pub-kicker">UNIVERSIDAD DE MORÓN · ESCUELA SUPERIOR DE ECONOMÍA Y NEGOCIOS</span>
+        <h1 class="pub-title mt-1 mb-0">Licenciatura en Publicidad</h1>
+        <p class="pub-subtitle mb-0">Plan 2023 · 4 años · Seguimiento de correlatividades, notas y cursadas</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-pub-coral" data-bs-toggle="modal" data-bs-target="#modalAgregarMateria">
+          + Agregar Optativa
+        </button>
+        <button type="button" class="btn btn-pub-white" id="btnVerPlanificacion" data-bs-toggle="modal" data-bs-target="#modalPlanificacion">
+          📅 Ver Planificación
+        </button>
+        <button type="button" class="btn btn-pub-outline" id="btnResetDatos" title="Reiniciar datos guardados">
+          ↺ Reiniciar
+        </button>
+      </div>
+    </div>
+
+    <!-- PROGRESO Y MÉTRICAS -->
+    <div class="row g-3 mt-3">
+      <div class="col-lg-5">
+        <div class="pub-metric-box">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="pub-metric-label">Progreso del Plan (36 obligatorias + 3 electivas)</span>
+            <span class="pub-metric-val" id="textoProgresoGeneral">0/39 (0%)</span>
+          </div>
+          <div class="progress pub-progress">
+            <div id="progresoInterno" class="progress-bar bg-pub-accent" role="progressbar" style="width: 0%;">0%</div>
+          </div>
+          <div class="d-flex justify-content-between mt-2 small text-pub-muted">
+            <span>Obligatorias: <strong id="countObligatorias" class="text-white">0/36</strong></span>
+            <span>Electivas aprobadas: <strong id="countElectivas" class="text-white">0/3</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="row g-2 h-100">
+          <div class="col-6 col-md-3">
+            <div class="pub-stat-tile">
+              <span class="pub-stat-label">Promedio s/ Aplazos</span>
+              <span class="pub-stat-num" id="promedioSinAplazos">-</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="pub-stat-tile">
+              <span class="pub-stat-label">Promedio c/ Aplazos</span>
+              <span class="pub-stat-num" id="promedioConAplazos">-</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="pub-stat-tile">
+              <span class="pub-stat-label">Aprobadas</span>
+              <span class="pub-stat-num" id="contadorAprobadas">0</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="pub-stat-tile">
+              <span class="pub-stat-label">Cursando</span>
+              <span class="pub-stat-num" id="contadorCursando">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRIMER Y SEGUNDO AÑO -->
+  <div class="row g-4 mb-4">
+    <!-- PRIMER AÑO -->
+    <div class="col-xl-6">
+      <section class="year-card">
+        <div class="year-head">
+          <span class="year-tag">01</span>
+          <div>
+            <h2 class="year-title mb-0">Primer Año</h2>
+            <small class="text-muted">12 asignaturas cuatrimestrales · Fundamentos de publicidad, medios y talleres</small>
+          </div>
+        </div>
+        <div class="row g-2 mt-2">
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y1 btn-materia obligatoria" data-id="4156" data-codigo="4156">Introducción a la Publicidad</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y1 btn-materia obligatoria" data-id="636" data-codigo="636">Teoría y Medios de Comunicación Social</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y1 btn-materia obligatoria" data-id="10552" data-codigo="10552">Historia Económica y Social Argentina y Mundial</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y1 btn-materia obligatoria" data-id="4185" data-codigo="4185">Taller de Informática Aplicada al Diseño Publicitario</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y1 btn-materia obligatoria" data-id="629" data-codigo="629">Psicología Social</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y1 btn-materia obligatoria" data-id="20501" data-codigo="20501">Inglés I</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y1 btn-materia obligatoria" data-id="4165" data-codigo="4165" data-depends-on="4156" data-req-label="Req: 4156">Campañas Publicitarias</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y1 btn-materia obligatoria" data-id="4186" data-codigo="4186">Semiótica Publicitaria</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y1 btn-materia obligatoria" data-id="4187" data-codigo="4187">Taller de Fotografía Publicitaria</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y1 btn-materia obligatoria" data-id="4188" data-codigo="4188">Taller de Publicidad Radial</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y1 btn-materia obligatoria" data-id="692" data-codigo="692">Sociología y Estudio de la Opinión Pública</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y1 btn-materia obligatoria" data-id="4189" data-codigo="4189">Taller de Publicidad Gráfica</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SEGUNDO AÑO -->
+    <div class="col-xl-6">
+      <section class="year-card">
+        <div class="year-head">
+          <span class="year-tag">02</span>
+          <div>
+            <h2 class="year-title mb-0">Segundo Año</h2>
+            <small class="text-muted">12 asignaturas cuatrimestrales · Creatividad, talleres audiovisuales y práctica</small>
+          </div>
+        </div>
+        <div class="row g-2 mt-2">
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y2 btn-materia obligatoria" data-id="4151" data-codigo="4151" data-depends-on="4165" data-req-label="Req: 4165">Creatividad Publicitaria</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y2 btn-materia obligatoria" data-id="4190" data-codigo="4190">Taller de Publicidad Digital y Contenidos Interactivos</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y2 btn-materia obligatoria" data-id="4191" data-codigo="4191">Taller de Publicidad Televisiva</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y2 btn-materia obligatoria" data-id="4192" data-codigo="4192">Dirección y Gestión de Cuentas</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y2 btn-materia obligatoria" data-id="4193" data-codigo="4193" data-depends-on="4186" data-req-label="Req: 4186">Taller de Redacción Creativa Aplicada</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y2 btn-materia obligatoria" data-id="10229" data-codigo="10229">Comercialización Estratégica</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y2 btn-materia obligatoria" data-id="4194" data-codigo="4194" data-depends-on="4151,4190" data-req-label="Req: 4151, 4190">Taller de Dirección de Arte Publicitario</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y2 btn-materia obligatoria" data-id="4195" data-codigo="4195" data-depends-on="4165,4191" data-req-label="Req: 4165, 4191">Estrategia y Planificación de Medios Publicitarios</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y2 btn-materia obligatoria" data-id="4196" data-codigo="4196">Taller de Publicidad Exterior</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y2 btn-materia obligatoria" data-id="4197" data-codigo="4197" data-depends-on="4151,4156,4165,4185,4187,4188,4190,4191,4192,4193,4194" data-req-label="Práctica Prof.">Práctica Profesional</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y2 btn-materia obligatoria" data-id="20502" data-codigo="20502" data-depends-on="20501" data-req-label="Req: 20501">Inglés II</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y2 btn-materia obligatoria" data-id="913" data-codigo="913">Ética y Deontología</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- TERCER Y CUARTO AÑO -->
+  <div class="row g-4 mb-4">
+    <!-- TERCER AÑO -->
+    <div class="col-xl-6">
+      <section class="year-card">
+        <div class="year-head">
+          <span class="year-tag">03</span>
+          <div>
+            <h2 class="year-title mb-0">Tercer Año</h2>
+            <small class="text-muted">9 asignaturas cuatrimestrales · Investigación, marcas, estrategia y normativa</small>
+          </div>
+        </div>
+        <div class="row g-2 mt-2">
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y3 btn-materia obligatoria" data-id="10411" data-codigo="10411">Investigación de Mercado</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y3 btn-materia obligatoria" data-id="4198" data-codigo="4198">Técnicas de Promoción y Activación de Marca</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y3 btn-materia obligatoria" data-id="4199" data-codigo="4199" data-depends-on="629,4194" data-req-label="Req: 629, 4194">Persuasión y Discurso Publicitario</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y3 btn-materia obligatoria" data-id="634" data-codigo="634">Metodología y Técnicas de Investigación Social</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y3 btn-materia obligatoria" data-id="4200" data-codigo="4200" data-depends-on="4196" data-req-label="Req: 4196">Estrategias de Comunicación Integral</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y3 btn-materia obligatoria" data-id="10735" data-codigo="10735">Normativa Jurídica de la Práctica Publicitaria</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y3 btn-materia obligatoria" data-id="4201" data-codigo="4201" data-depends-on="10411" data-req-label="Req: 10411">Investigación Publicitaria</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y3 btn-materia obligatoria" data-id="20503" data-codigo="20503" data-depends-on="20502" data-req-label="Req: 20502">Inglés III</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CUARTO AÑO -->
+    <div class="col-xl-6">
+      <section class="year-card">
+        <div class="year-head">
+          <span class="year-tag">04</span>
+          <div>
+            <h2 class="year-title mb-0">Cuarto Año</h2>
+            <small class="text-muted">6 asignaturas · Gestión de negocios, publicidad política, inglés IV y proyecto final</small>
+          </div>
+        </div>
+        <div class="row g-2 mt-2">
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y4 btn-materia obligatoria" data-id="631" data-codigo="631">Administración de las Organizaciones</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y4 btn-materia obligatoria" data-id="4202" data-codigo="4202" data-depends-on="4200" data-req-label="Req: 4200">Publicidad Política</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y4 btn-materia obligatoria" data-id="20504" data-codigo="20504" data-depends-on="20503" data-req-label="Req: 20503">Inglés IV</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y4 btn-materia obligatoria" data-id="666" data-codigo="666">Oratoria</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y4 btn-materia obligatoria" data-id="4203" data-codigo="4203">Planificación y Gestión de Negocios Publicitarios</button>
+          </div>
+          <div class="col-md-6">
+            <button type="button" class="ad-card card-y4-final btn-materia obligatoria" data-id="4204" data-codigo="4204" data-vh="6" data-depends-on="634,4198,4201,4202" data-req-label="6 hs · Req: 634,4198,4201,4202">Proyecto Final de Carrera</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ASIGNATURAS ELECTIVAS (3 ASIG. ELECTIVAS · 18 CRÉD.) -->
+  <section class="year-card mb-5" id="electivasSection">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div class="year-head mb-0">
+        <span class="year-tag year-tag-alt">EL</span>
+        <div>
+          <h2 class="year-title mb-0">3 Asignaturas Electivas (18 Créditos)</h2>
+          <small class="text-muted">Seleccioná y marcá como aprobadas las 3 asignaturas electivas que elijas del plan (o sumá una optativa)</small>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="electivas-counter" id="badgeElectivasEstado">0 / 3 Electivas aprobadas</span>
+        <button type="button" class="btn btn-sm btn-pub-coral" data-bs-toggle="modal" data-bs-target="#modalAgregarMateria">+ Agregar Optativa</button>
+      </div>
+    </div>
+
+    <div class="row g-2">
+      <div class="col-md-6 col-lg-3">
+        <button type="button" class="ad-card card-el btn-electiva" data-id="10401" data-codigo="10401">Economía</button>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <button type="button" class="ad-card card-el btn-electiva" data-id="633" data-codigo="633">Estadística Social</button>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <button type="button" class="ad-card card-el btn-electiva" data-id="691" data-codigo="691">Teoría y Práctica de la Producción de Textos</button>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <button type="button" class="ad-card card-el btn-electiva" data-id="694" data-codigo="694">Gestión en Redes Sociales</button>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <button type="button" class="ad-card card-el btn-electiva" data-id="696" data-codigo="696">Sostenibilidad y Responsabilidad Social Empresaria Aplicada</button>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <button type="button" class="ad-card card-el btn-electiva" data-id="671" data-codigo="671">Imagen Institucional</button>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <button type="button" class="ad-card card-el btn-electiva" data-id="627" data-codigo="627">Estructura y Dinámica de las Organizaciones</button>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <button type="button" class="ad-card card-el btn-electiva" data-id="10111" data-codigo="10111">Gerencia y Liderazgo</button>
+      </div>
+    </div>
+
+    <div id="contenedorOptativasCustom" class="row g-2 mt-2"></div>
+  </section>
+
+</div>
+
+<!-- MODAL: DETALLE DE MATERIA -->
+<div class="modal fade" id="modalDetalleMateria" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content pub-modal">
+      <div class="modal-header pub-modal-header">
+        <div>
+          <span class="badge bg-light text-dark mb-1" id="modalMateriaCodigo">Código</span>
+          <h5 class="modal-title mb-0" id="modalMateriaTitulo">Detalle de Asignatura</h5>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editMateriaId">
+
+        <div class="mb-3">
+          <label class="form-label fw-bold">Estado de la asignatura</label>
+          <select id="editEstado" class="form-select">
+            <option value="pendiente">Pendiente / Planificada</option>
+            <option value="cursando">Cursando actualmente</option>
+            <option value="aprobada">✓ Aprobada / Acreditada</option>
+          </select>
+        </div>
+
+        <div id="bloqueAprobada" class="p-3 rounded mb-3" style="background-color: #ecfdf5; border: 1px solid #a7f3d0; display: none;">
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label fw-bold small">Instancia</label>
+              <select id="editTipoAprobacion" class="form-select">
+                <option value="Promoción">Promoción</option>
+                <option value="Final">Final</option>
+                <option value="Equivalencia">Equivalencia</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-bold small">Nota (4 a 10)</label>
+              <input type="number" id="editNota" class="form-control" min="4" max="10" step="0.5" placeholder="Ej: 8">
+            </div>
+          </div>
+          <div class="form-check form-switch mt-3 pt-2 border-top">
+            <input class="form-check-input" type="checkbox" id="editCuentaPromedio" checked>
+            <label class="form-check-label fw-bold small" for="editCuentaPromedio">
+              📊 Cuenta para el promedio
+            </label>
+          </div>
+        </div>
+
+        <div id="bloquePlanificacion" class="p-3 rounded mb-3" style="background-color: #fff7ed; border: 1px solid #fed7aa;">
+          <label class="form-label fw-bold small">Planificación: ¿Cuándo pensás cursarla?</label>
+          <div class="row g-2">
+            <div class="col-6">
+              <select id="editPlanCuatri" class="form-select">
+                <option value="">Sin definir cuatri</option>
+                <option value="1C">1° Cuatrimestre</option>
+                <option value="2C">2° Cuatrimestre</option>
+                <option value="Anual">Anual</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <select id="editPlanAnio" class="form-select">
+                <option value="">Sin definir año</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="2030">2030</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="bloqueAplazos" class="p-3 rounded mb-2" style="background-color: #fef2f2; border: 1px solid #fecaca;">
+          <label class="form-label fw-bold small text-danger">Aplazos / Desaprobados en esta asignatura (ej: 1, 2)</label>
+          <div class="input-group input-group-sm mb-2">
+            <input type="number" id="inputNuevoAplazo" class="form-control" min="1" max="3.5" step="0.5" placeholder="Ej: 1">
+            <button type="button" class="btn btn-outline-danger" id="btnAgregarAplazo">+ Sumar aplazo</button>
+          </div>
+          <div id="listaAplazosMateria" class="d-flex flex-wrap gap-1"></div>
+          <div class="form-text small">Los aplazos no aprueban la materia, pero sí entran en el promedio "con aplazos".</div>
+        </div>
+
+        <div id="bloqueEliminarCustom" class="mt-3 pt-2 border-top text-end" style="display: none;">
+          <button type="button" id="btnEliminarCustom" class="btn btn-sm btn-outline-danger">🗑️ Eliminar esta optativa</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-pub-dark" id="btnGuardarDetalle">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: AGREGAR OPTATIVA -->
+<div class="modal fade" id="modalAgregarMateria" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content pub-modal">
+      <div class="modal-header pub-modal-header">
+        <h5 class="modal-title">+ Agregar Optativa / Electiva</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label fw-bold">Nombre de la asignatura</label>
+          <input type="text" id="nuevaMateriaNombre" class="form-control" placeholder="Ej: Taller de Branding / Optativa">
+        </div>
+        <div class="row g-2">
+          <div class="col-6">
+            <label class="form-label fw-bold small">Cuatrimestre planeado</label>
+            <select id="nuevaMateriaCuatri" class="form-select">
+              <option value="">Sin definir</option>
+              <option value="1C">1° Cuatrimestre</option>
+              <option value="2C">2° Cuatrimestre</option>
+              <option value="Anual">Anual</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-bold small">Año planeado</label>
+            <select id="nuevaMateriaAnio" class="form-select">
+              <option value="">Sin definir</option>
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-pub-dark" id="btnCrearMateria">Agregar al plan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PLANIFICACIÓN -->
+<div class="modal fade" id="modalPlanificacion" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content pub-modal">
+      <div class="modal-header pub-modal-header">
+        <h5 class="modal-title">📅 Mi Planificación de Cursada</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body" id="cuerpoPlanificacion"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="publicidad.js"></script>
+</body>
+</html>
