@@ -1,0 +1,335 @@
+:root {
+  --ink: #1C1917;
+  --plum: #3B1C32;
+  --coral: #E85D4A;
+  --coral-dark: #C94635;
+  --amber: #D97706;
+  --teal: #0F766E;
+  --cream: #FAF7F2;
+  --card-bg: #FFFFFF;
+  --line: #E7E0D5;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+/* Header Editorial */
+.pub-header {
+  background: radial-gradient(circle at top right, #6A1B4D 0%, #2D132C 55%, #18181B 100%);
+  color: #FFFFFF;
+  border-radius: 22px;
+  padding: 1.75rem;
+  box-shadow: 0 12px 28px rgba(45, 19, 44, 0.16);
+}
+
+.pub-kicker {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.pub-title {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.pub-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.92rem;
+}
+
+.btn-pub-coral {
+  background-color: var(--coral);
+  color: #FFFFFF;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  padding: 0.45rem 0.95rem;
+}
+.btn-pub-coral:hover {
+  background-color: var(--coral-dark);
+  color: #FFFFFF;
+}
+
+.btn-pub-white {
+  background-color: #FFFFFF;
+  color: var(--plum);
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  padding: 0.45rem 0.95rem;
+}
+.btn-pub-white:hover {
+  background-color: #F5F5F4;
+  color: var(--plum);
+}
+
+.btn-pub-outline {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.88rem;
+}
+.btn-pub-outline:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.btn-pub-dark {
+  background-color: var(--plum);
+  color: #FFFFFF;
+  font-weight: 700;
+  border: none;
+}
+.btn-pub-dark:hover {
+  background-color: #532646;
+  color: #FFFFFF;
+}
+
+/* Métricas */
+.pub-metric-box, .pub-stat-tile {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  height: 100%;
+}
+
+.pub-metric-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.pub-metric-val {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #FDE68A;
+}
+
+.text-pub-muted {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.pub-progress {
+  height: 18px;
+  background-color: rgba(0, 0, 0, 0.35);
+  border-radius: 999px;
+}
+
+.bg-pub-accent {
+  background-color: #F59E0B !important;
+  color: #1C1917;
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.pub-stat-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 0.8rem 0.6rem;
+}
+
+.pub-stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 0.2rem;
+}
+
+.pub-stat-num {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+
+/* Tarjetas por Año */
+.year-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 3px 10px rgba(28, 25, 23, 0.04);
+  height: 100%;
+}
+
+.year-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.75rem;
+}
+
+.year-tag {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: 1rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background-color: var(--plum);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.year-tag-alt {
+  background-color: var(--teal);
+}
+
+.year-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.electivas-counter {
+  background-color: #CCFBF1;
+  color: var(--teal);
+  border: 1px solid #99F6E4;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+}
+
+/* Tarjetas de Materias */
+.ad-card {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  background-color: #FFFDF9;
+  border: 1.5px solid #E2D9C8;
+  border-left: 5px solid var(--coral);
+  border-radius: 11px;
+  padding: 0.6rem 0.8rem;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.ad-card:not(.disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(28, 25, 23, 0.09);
+  border-color: var(--coral);
+}
+
+.card-y1 { border-left-color: #E85D4A; }
+.card-y2 { border-left-color: #D97706; }
+.card-y3 { border-left-color: #7C3AED; }
+.card-y4 { border-left-color: #0F766E; }
+.card-y4-final {
+  border-left-color: #9D174D;
+  background-color: #FDF2F8;
+}
+.card-el { border-left-color: #0284C7; }
+.card-custom { border-left-color: #2563EB; }
+
+.ad-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: #78716C;
+  font-weight: 600;
+}
+
+.ad-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.ad-card.disabled {
+  background-color: #F5F5F4;
+  border-color: #E7E5E4;
+  border-left-color: #A8A29E;
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.ad-card.aprobada {
+  background-color: #F0FDF4;
+  border-color: #86EFAC;
+  border-left-color: #16A34A;
+}
+
+.ad-card.aprobada .ad-name {
+  text-decoration: line-through;
+  color: #166534;
+}
+
+.ad-card.cursando {
+  background-color: #FFFBEB;
+  border-color: #FCD34D;
+  border-left-color: #D97706;
+}
+
+.ad-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.ad-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.pill-ok { background-color: #DCFCE7; color: #15803D; }
+.pill-cur { background-color: #FEF3C7; color: #B45309; }
+.pill-plan { background-color: #E0F2FE; color: #0369A1; }
+.pill-aplazo { background-color: #FEE2E2; color: #B91C1C; }
+
+/* Modales */
+.pub-modal {
+  border-radius: 16px;
+  border: none;
+  overflow: hidden;
+}
+
+.pub-modal-header {
+  background-color: var(--plum);
+  color: #FFFFFF;
+}
+
+.plan-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  background-color: #FFFDF9;
+  height: 100%;
+}
+.plan-card h6 {
+  color: var(--plum);
+  font-weight: 700;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 0.4rem;
+}
